@@ -1,0 +1,113 @@
+<section class="register-page" aria-labelledby="register-title">
+    <div class="register-container">
+        <h1 id="register-title">Create account</h1>
+        <p class="register-description">Choose how you want to take part.</p>
+
+        <form 
+            [formGroup]="form" 
+            (ngSubmit)="submit()" 
+            (input)="clearConfirmation()" 
+            (change)="clearConfirmation()" 
+            novalidate
+        >
+            @if (registrationSimulated()) {
+                <div class="confirmation" role="status">
+                    <strong>Demo registration complete.</strong>
+                    <p>Your form passed validation. No real account has been created yet.</p>
+                </div>
+            }
+
+            <div class="form-field">
+                <label for="full-name">Full name</label>
+
+                <input id="full-name" type="text" autocomplete="name" formControlName="fullName" required
+                    [attr.aria-invalid]="form.controls.fullName.touched && form.controls.fullName.invalid"
+                    [attr.aria-describedby]="form.controls.fullName.touched && form.controls.fullName.invalid ? 'name-error' : null">
+
+                @if (form.controls.fullName.touched && form.controls.fullName.invalid) {
+                    <p id="name-error" class="field-error" role="alert">Enter your full name.</p>
+                }
+            </div>
+
+            <div class="form-field">
+                <label for="register-email">Email</label>
+
+                <input id="register-email" type="email" autocomplete="email" formControlName="email" required
+                    [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+                    [attr.aria-describedby]="form.controls.email.touched && form.controls.email.invalid ? 'email-error' : null">
+
+                @if (form.controls.email.touched && form.controls.email.invalid) {
+                    <p id="email-error" class="field-error" role="alert">
+                        {{ form.controls.email.hasError('required') ? 'Enter your email.' : 'Enter a valid email address.' }}
+                    </p>
+                }
+            </div>
+
+            <div class="form-field">
+                <label for="register-password">Password</label>
+
+                <input id="register-password" type="password" autocomplete="new-password" formControlName="password" required minlength="8"
+                    [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+                    [attr.aria-describedby]="form.controls.password.touched && form.controls.password.invalid ? 'password-hint password-error' : 'password-hint'">
+
+                <p id="password-hint" class="field-hint">Use at least 8 characters.</p>
+
+                @if (form.controls.password.touched && form.controls.password.invalid) {
+                    <p id="password-error" class="field-error" role="alert">
+                        {{ form.controls.password.hasError('required') ? 'Enter a password.' : 'Your password must have at least 8 characters.' }}
+                    </p>
+                }
+            </div>
+
+            <div class="form-field">
+                <label for="phone">Phone (optional)</label>
+
+
+                <input id="phone" type="tel" autocomplete="tel" formControlName="phone" maxlength="20"
+                    [attr.aria-invalid]="form.controls.phone.touched && form.controls.phone.invalid"
+                    [attr.aria-describedby]="form.controls.phone.touched && form.controls.phone.invalid ? 'phone-error' : null">
+
+                @if (form.controls.phone.touched && form.controls.phone.invalid) {
+                    <p id="phone-error" class="field-error" role="alert">Use no more than 20 characters.</p>
+                }
+            </div>
+
+            <div class="form-field">
+                <label for="city">City (optional)</label>
+
+                <select id="city" autocomplete="address-level2" formControlName="city"
+                    [attr.aria-busy]="citiesLoading()"
+                    [attr.aria-describedby]="citiesFailed() ? 'city-error' : null">
+                    <option value="">No city selected</option>
+                    @for (city of cities(); track city.id) {
+                        <option [value]="city.name">{{ city.name }}</option>
+                    }
+                </select>
+
+                @if (citiesLoading()) {
+                    <p class="field-hint" role="status">Loading cities…</p>
+                }
+
+                @if (citiesFailed()) {
+                    <p id="city-error" class="field-error" role="alert">Couldn't load cities. You can continue without selecting one.</p>
+                    <button class="retry-button" type="button" (click)="loadCities()">Try again</button>
+                }
+            </div>
+
+            <fieldset aria-describedby="role-hint">
+                <legend>Role</legend>
+
+                <div class="role-options">
+                    <label><input type="radio" formControlName="role" value="Volunteer"> Volunteer</label>
+                    <label><input type="radio" formControlName="role" value="Organizer"> Organizer</label>
+                </div>
+
+                
+                <p id="role-hint" class="field-hint">Volunteers sign up. Organizers publish activities for their NGO.</p>
+            </fieldset>
+
+            <button type="submit">Create account</button>
+            <p class="login-prompt">Already have an account? <a routerLink="/login">Log in</a></p>
+        </form>
+    </div>
+</section>

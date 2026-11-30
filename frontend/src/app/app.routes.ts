@@ -6,7 +6,10 @@ export const routes: Routes = [
         path: 'login',
         loadComponent: () => import('./features/auth/login/login.component').then((module) => module.Login),
     },
-    // Temporary routes until the page components are created.
-    { path: 'register', children: [] },
+    {
+        path: 'register',
+        loadComponent: () => import('./features/auth/register/register.component').then((module) => module.Register),
+    },
+    // Temporary route until the page component is created.
     { path: 'activities', children: [] },
 ];
