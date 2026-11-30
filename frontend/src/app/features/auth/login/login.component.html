@@ -1,0 +1,66 @@
+<section class="login-page" aria-labelledby="login-title">
+    <div class="login-container">
+        <h1 id="login-title">Log in</h1>
+        <p class="login-description">Welcome back to VolunteerHub.</p>
+
+        <form class="login-form" 
+              [formGroup]="form" (ngSubmit)="submit()" (input)="clearLoginError()" novalidate
+        >
+            @if (loginFailed()) {
+                <div class="login-alert" role="alert">
+                    <strong>We couldn't log you in.</strong>
+                    <p>Check your email and password, then try again.</p>
+                </div>
+            }
+
+            <div class="form-field">
+                <label for="email">Email</label>
+
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="username"
+                    formControlName="email"
+                    required
+                    [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+                    [attr.aria-describedby]="form.controls.email.touched && form.controls.email.invalid ? 'email-error' : null"
+                >
+
+                @if (form.controls.email.touched && form.controls.email.invalid) {
+                    <p id="email-error" class="field-error" role="alert">
+                        {{ form.controls.email.hasError('required') ? 'Enter your email.' : 'Enter a valid email address.' }}
+                    </p>
+                }
+            </div>
+
+            <div class="form-field">
+                <label for="password">Password</label>
+
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    formControlName="password"
+                    required
+                    [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+                    [attr.aria-describedby]="form.controls.password.touched && form.controls.password.invalid ? 'password-error' : loginFailed() ? 'login-error' : null"
+                >
+                
+                @if (form.controls.password.touched && form.controls.password.invalid) {
+                    <p id="password-error" class="field-error" role="alert">Enter your password.</p>
+                }
+                @if (loginFailed()) {
+                    <p id="login-error" class="field-error">Error: Email or password is incorrect.</p>
+                }
+            </div>
+
+            <button class="login-button" type="submit">Log in</button>
+
+            <p class="register-prompt">
+                New here? <a routerLink="/register">Create account</a>
+            </p>
+        </form>
+    </div>
+</section>
