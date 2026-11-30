@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'login', pathMatch: 'full' },
+    { path: '', redirectTo: 'activities', pathMatch: 'full' },
     {
         path: 'login',
         loadComponent: () => import('./features/auth/login/login.component').then((module) => module.Login),
