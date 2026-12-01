@@ -1,0 +1,77 @@
+<div class="details-page">
+    <a class="back-link" routerLink="/activities">Back to Activities</a>
+
+    <div role="status">
+        @if (loading()) {
+            <p>Loading activity…</p>
+        } @else if (failed()) {
+            <h1>Unable to load activity</h1>
+            <p>Please refresh the page to try again.</p>
+        } @else if (!activity()) {
+            <h1>Activity not found</h1>
+            <p>This activity is unavailable. Return to Activities to find another opportunity.</p>
+        }
+    </div>
+
+    @if (activity(); as details) {
+        <header class="activity-heading">
+            <span class="category-badge">{{ details.category.name }}</span>
+            
+            <h1>{{ details.title }}</h1>
+
+            <p>Organized by {{ details.organizationName }}</p>
+        </header>
+
+        <div class="details-layout">
+            <div class="activity-content">
+                <section class="panel" aria-labelledby="information-title">
+                    <h2 id="information-title">Activity information</h2>
+
+                    <dl class="information-grid">
+                        <div>
+                            <dt>Start</dt>
+                            <dd><time [attr.datetime]="details.startAt">{{ details.startAt | date:'d MMM y · HH:mm' }}</time></dd>
+                        </div>
+
+                        <div>
+                            <dt>End</dt>
+                            <dd><time [attr.datetime]="details.endAt">{{ details.endAt | date:'d MMM y · HH:mm' }}</time></dd>
+                        </div>
+
+                        <div>
+                            <dt>City</dt>
+                            <dd>{{ details.city }}</dd>
+                        </div>
+
+                        <div>
+                            <dt>Address</dt>
+                            <dd>{{ details.address || 'No address provided.' }}</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="panel" aria-labelledby="about-title">
+                    <h2 id="about-title">About this activity</h2>
+
+                    <p class="description">{{ details.description || 'No description provided.' }}</p>
+                </section>
+            </div>
+
+            <aside class="panel places-panel" aria-labelledby="places-title">
+                <h2 id="places-title">Your place</h2>
+
+                <p class="seats">
+                    @if (details.availableSeats === 0) {
+                        Fully booked
+                    } @else {
+                        {{ details.availableSeats }} {{ details.availableSeats === 1 ? 'seat' : 'seats' }} left
+                    }
+                </p>
+
+                <p class="secondary">{{ details.capacity - details.availableSeats }} of {{ details.capacity }} seats taken</p>
+
+                <button type="button" disabled>Sign up</button>
+            </aside>
+        </div>
+    }
+</div>
