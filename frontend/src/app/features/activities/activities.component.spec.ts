@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { vi } from 'vitest';
@@ -9,7 +10,7 @@ import { ActivityDetailsPage } from './activity-details/activity-details.compone
 describe('Activities page state', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
-            providers: [provideRouter([
+            providers: [provideHttpClient(), provideRouter([
                 { path: 'activities', component: Activities },
                 { path: 'activities/:id', component: ActivityDetailsPage },
             ])],

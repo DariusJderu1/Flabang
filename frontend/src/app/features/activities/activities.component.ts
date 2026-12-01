@@ -77,7 +77,7 @@ export class Activities {
         this.citiesFailed.set(false);
         this.form.controls.city.disable();
 
-        this.cityService.getCities()
+        this.cityService.getDemoCities()
             .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe({
                 next: (cities) => {

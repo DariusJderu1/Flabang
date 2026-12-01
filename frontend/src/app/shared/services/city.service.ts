@@ -1,5 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
+import { API_BASE_URL } from './api.config';
 
 export interface City {
     id: number;
@@ -8,8 +10,14 @@ export interface City {
 
 @Injectable({ providedIn: 'root' })
 export class CityService {
+    private readonly http = inject(HttpClient);
+
     getCities(): Observable<City[]> {
-        // will be replaced with HttpClient when the API is available.
+        return this.http.get<City[]>(`${API_BASE_URL}/cities`);
+    }
+
+    // Keep demo city names consistent with the activity data until that API is integrated.
+    getDemoCities(): Observable<City[]> {
         return of([
             { id: 1, name: 'Timișoara' },
             { id: 2, name: 'București' },

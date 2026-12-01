@@ -12,6 +12,15 @@ export interface AuthSession {
 
 const STORAGE_KEY = 'flabang.auth';
 
+export interface RegisterRequest {
+    full_name: string;
+    email: string;
+    password: string;
+    phone: string | null;
+    city: string | null;
+    role: 'Volunteer' | 'Organizer';
+}
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
     private readonly http = inject(HttpClient);
@@ -43,6 +52,12 @@ export class AuthService {
 
     login(credentials: { email: string; password: string }) {
         return this.http.post<AuthSession>(`${API_BASE_URL}/auth/login`, credentials).pipe(
+            tap((session) => this.setSession(session)),
+        );
+    }
+
+    register(data: RegisterRequest) {
+        return this.http.post<AuthSession>(`${API_BASE_URL}/auth/register`, data).pipe(
             tap((session) => this.setSession(session)),
         );
     }
