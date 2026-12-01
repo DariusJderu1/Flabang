@@ -13,6 +13,14 @@ INSERT INTO categories (name) VALUES
     ('Sanatate'),     -- id 4
     ('Animale');      -- id 5
 
+-- Numele trebuie sa fie identice cu cele din users/events/organizations,
+-- altfel filtrul dupa oras nu gaseste nimic.
+INSERT INTO cities (name) VALUES
+    ('Bucuresti'),
+    ('Cluj'),
+    ('Iasi'),
+    ('Timisoara');
+
 INSERT INTO users (full_name, email, password_hash, phone, city, role_id) VALUES
     ('Admin Flabang',  'admin@flabang.ro',  'pbkdf2_sha256$600000$bf09a77097e5fd8f98e879af8ee8b1b6$8ee9fd70eaf0358b3ab2144af712b107ffc93bbbb0ea4068385f95a7ae48cfe6', NULL,         'Iasi',      1), -- id 1
     ('Ana Popescu',    'ana@flabang.ro',    'pbkdf2_sha256$600000$bf09a77097e5fd8f98e879af8ee8b1b6$8ee9fd70eaf0358b3ab2144af712b107ffc93bbbb0ea4068385f95a7ae48cfe6', '0740111222', 'Iasi',      2), -- id 2

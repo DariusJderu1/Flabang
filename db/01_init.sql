@@ -12,6 +12,11 @@ CREATE TABLE categories (
     name varchar(50)
 );
 
+CREATE TABLE cities (
+    id   integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name varchar(100) UNIQUE
+);
+
 CREATE TABLE users (
     id            integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     full_name     varchar(100),

@@ -39,7 +39,11 @@ def register(data: RegisterRequest, db: DB):
     if existing is not None:
         raise HTTPException(status_code=409, detail="Exista deja un cont cu acest email")
 
-    role = db.execute("SELECT id, name FROM roles WHERE name = 'VOLUNTEER'").fetchone()
+    # In DB rolurile sunt cu majuscule ('VOLUNTEER', 'ORGANIZER')
+    role = db.execute(
+        "SELECT id, name FROM roles WHERE name = %s",
+        (data.role.upper(),),
+    ).fetchone()
 
     user = db.execute(
         """
