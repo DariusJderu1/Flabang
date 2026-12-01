@@ -1,0 +1,66 @@
+<section class="activities-page" aria-labelledby="activities-title">
+    <h1 id="activities-title">Activities</h1>
+    <p class="page-description">Find a volunteering activity near you.</p>
+
+    <form [formGroup]="form" aria-label="Activity filters">
+        <div class="filters-grid">
+            <div class="form-field">
+                <label for="activity-city">City</label>
+
+                <select id="activity-city" formControlName="city" aria-describedby="city-status">
+                    <option value="">All cities</option>
+                    @for (city of cities(); track city.id) {
+                        <option [value]="city.name">{{ city.name }}</option>
+                    }
+                </select>
+
+                <div id="city-status" aria-live="polite">
+                    @if (citiesLoading()) {
+                        <p class="field-message">Loading cities…</p>
+                    }
+
+                    @if (citiesFailed()) {
+                        <p class="field-message">Cities could not be loaded.</p>
+                        <button class="retry-button" type="button" (click)="loadCities()">Retry cities</button>
+                    }
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label for="activity-category">Category</label>
+
+                <select id="activity-category" formControlName="categoryId" aria-describedby="category-status">
+                    <option [ngValue]="null">All categories</option>
+                    
+                    @for (category of categories(); track category.id) {
+                        <option [ngValue]="category.id">{{ category.name }}</option>
+                    }
+                </select>
+
+                <div id="category-status" aria-live="polite">
+                    @if (categoriesLoading()) {
+                        <p class="field-message">Loading categories…</p>
+                    }
+
+                    @if (categoriesFailed()) {
+                        <p class="field-message">Categories could not be loaded.</p>
+                        <button class="retry-button" type="button" (click)="loadCategories()">Retry categories</button>
+                    }
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label for="activity-date">Date</label>
+
+                <input id="activity-date" type="date" formControlName="date">
+            </div>
+
+            <!-- to be enabled in the next step, when activity searching is implemented -->
+            <button class="apply-button" type="button" disabled>Apply filters</button>
+        </div>
+
+        <button class="reset-button" type="button" disabled>Reset filters</button>
+    </form>
+
+    <p class="initial-message">Choose your filters and apply them to see volunteering activities.</p>
+</section>
