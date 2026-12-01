@@ -1,4 +1,6 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { ActivitiesService, Activity, ActivityFilters } from '../../shared/services/activities.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { City, CityService } from '../../shared/services/city.service';
@@ -6,11 +8,12 @@ import { Category, CategoryService } from '../../shared/services/category.servic
 
 @Component({
     selector: 'app-activities',
-    imports: [ReactiveFormsModule],
+    imports: [ReactiveFormsModule, DatePipe],
     templateUrl: './activities.component.html',
     styleUrl: './activities.component.css',
 })
 export class Activities {
+    private readonly activitiesService = inject(ActivitiesService);
     private readonly cityService = inject(CityService);
     private readonly categoryService = inject(CategoryService);
     private readonly destroyRef = inject(DestroyRef);
@@ -21,6 +24,14 @@ export class Activities {
     protected readonly categoriesLoading = signal(false);
     protected readonly citiesFailed = signal(false);
     protected readonly categoriesFailed = signal(false);
+    protected readonly activities = signal<Activity[]>([]);
+    protected readonly activitiesLoading = signal(false);
+    protected readonly activitiesFailed = signal(false);
+    protected readonly hasSearched = signal(false);
+    protected readonly searchDisabled = computed(() =>
+        this.activitiesLoading() || this.citiesLoading() || this.categoriesLoading() ||
+        this.citiesFailed() || this.categoriesFailed()
+    );
 
     protected readonly form = new FormGroup({
         city: new FormControl('', { nonNullable: true }),
@@ -79,6 +90,54 @@ export class Activities {
                     this.categoriesFailed.set(true);
                 },
             });
+    }
+
+    protected applyFilters(): void {
+        if (this.searchDisabled()) 
+            return;
+
+        const values = this.form.getRawValue();
+        const filters: ActivityFilters = {};
+
+        if(values.city) 
+            filters.city = values.city;
+        if(values.categoryId !== null) 
+            filters.categoryId = values.categoryId;
+        if(values.date) 
+            filters.date = values.date;
+
+        this.hasSearched.set(true);
+        this.activitiesLoading.set(true);
+        this.activitiesFailed.set(false);
+        this.activities.set([]);
+
+        this.activitiesService.getActivities(filters)
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe({
+                next: (activities) => {
+                    this.activities.set(activities);
+                    this.activitiesLoading.set(false);
+                },
+                error: () => {
+                    this.activitiesLoading.set(false);
+                    this.activitiesFailed.set(true);
+                },
+            });
+    }
+
+    protected resetFilters(): void {
+        // Wait for an active request to finish before clearing its results.
+        if(this.activitiesLoading()) 
+            return;
+
+        this.form.reset({
+            city: this.cities().find((city) => city.name === 'Timișoara')?.name ?? '',
+            categoryId: null,
+            date: this.today(),
+        });
+        this.activities.set([]);
+        this.activitiesFailed.set(false);
+        this.hasSearched.set(false);
     }
 
     private today(): string {

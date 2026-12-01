@@ -2,7 +2,7 @@
     <h1 id="activities-title">Activities</h1>
     <p class="page-description">Find a volunteering activity near you.</p>
 
-    <form [formGroup]="form" aria-label="Activity filters">
+    <form [formGroup]="form" (ngSubmit)="applyFilters()" aria-label="Activity filters">
         <div class="filters-grid">
             <div class="form-field">
                 <label for="activity-city">City</label>
@@ -55,12 +55,52 @@
                 <input id="activity-date" type="date" formControlName="date">
             </div>
 
-            <!-- to be enabled in the next step, when activity searching is implemented -->
-            <button class="apply-button" type="button" disabled>Apply filters</button>
+            <button class="apply-button" type="submit" [disabled]="searchDisabled()">Apply filters</button>
         </div>
 
-        <button class="reset-button" type="button" disabled>Reset filters</button>
+        <button class="reset-button" type="button" (click)="resetFilters()" [disabled]="activitiesLoading()">Reset filters</button>
     </form>
 
-    <p class="initial-message">Choose your filters and apply them to see volunteering activities.</p>
+    <div class="results-status" role="status">
+        @if (activitiesLoading()) {
+            <p>Loading activities…</p>
+        } @else if (activitiesFailed()) {
+            <p>Activities could not be loaded. Please apply your filters again to retry.</p>
+        } @else if (!hasSearched()) {
+            <p>Choose your filters and apply them to see volunteering activities.</p>
+        } @else if (activities().length === 0) {
+            <p>No activities match your filters. Try another city, category or date.</p>
+        } @else {
+            <div class="results-summary">
+                <strong>{{ activities().length }} {{ activities().length === 1 ? 'activity' : 'activities' }}</strong>
+                <span>Soonest first</span>
+            </div>
+        }
+    </div>
+
+    @if (!activitiesLoading() && !activitiesFailed() && activities().length > 0) {
+        <ul class="activities-grid" aria-label="Activity results">
+            @for (activity of activities(); track activity.id) {
+                <li>
+                    <article class="activity-card">
+                        <span class="category-badge">{{ activity.category.name }}</span>
+                        <h2>{{ activity.title }}</h2>
+                        <p class="organization">{{ activity.organizationName }}</p>
+                        <p>{{ activity.city }}</p>
+                        <p>
+                            <time [attr.datetime]="activity.startAt">{{ activity.startAt | date:'d MMM y · HH:mm' }}</time>
+                            - <time [attr.datetime]="activity.endAt">{{ activity.endAt | date:'d MMM y · HH:mm' }}</time>
+                        </p>
+                        <p class="seats">
+                            @if (activity.availableSeats === 0) {
+                                Fully booked
+                            } @else {
+                                {{ activity.availableSeats }} of {{ activity.capacity }} seats left
+                            }
+                        </p>
+                    </article>
+                </li>
+            }
+        </ul>
+    }
 </section>

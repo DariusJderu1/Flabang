@@ -21,8 +21,16 @@ export interface ActivityFilters {
     date?: string;
 }
 
+// Keep two demonstration activities on today's local date for the default search.
+function todayAt(time: string): string {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${now.getFullYear()}-${month}-${day}T${time}:00`;
+}
+
 // Demonstration data representing published activities returned by the API.
-// Timestamps include the local UTC offset; date filtering uses the event's local day.
+// Date filtering uses the event's local day. Today's examples use browser-local time.
 const MOCK_ACTIVITIES: Activity[] = [
     {
         id: 1,
@@ -30,8 +38,8 @@ const MOCK_ACTIVITIES: Activity[] = [
         organizationName: 'Green Steps NGO',
         category: { id: 1, name: 'Environment' },
         city: 'Timișoara',
-        startAt: '2027-04-12T09:00:00+03:00',
-        endAt: '2027-04-12T12:00:00+03:00',
+        startAt: todayAt('09:00'),
+        endAt: todayAt('12:00'),
         capacity: 20,
         availableSeats: 2,
     },
@@ -41,8 +49,8 @@ const MOCK_ACTIVITIES: Activity[] = [
         organizationName: 'Helping Hands NGO',
         category: { id: 2, name: 'Community' },
         city: 'Timișoara',
-        startAt: '2027-04-14T10:00:00+03:00',
-        endAt: '2027-04-14T13:00:00+03:00',
+        startAt: todayAt('10:00'),
+        endAt: todayAt('13:00'),
         capacity: 15,
         availableSeats: 6,
     },
