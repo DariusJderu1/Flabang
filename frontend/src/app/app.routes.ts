@@ -11,6 +11,10 @@ export const routes: Routes = [
         loadComponent: () => import('./features/auth/register/register.component').then((module) => module.Register),
     },
     {
+        path: 'activities/:id',
+        loadComponent: () => import('./features/activities/activity-details/activity-details.component').then((module) => module.ActivityDetailsPage),
+    },
+    {
         path: 'activities',
         loadComponent: () => import('./features/activities/activities.component').then((module) => module.Activities),
     },

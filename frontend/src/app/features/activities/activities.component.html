@@ -98,6 +98,8 @@
                                 {{ activity.availableSeats }} of {{ activity.capacity }} seats left
                             }
                         </p>
+                        
+                        <a class="details-link" [routerLink]="['/activities', activity.id]" [attr.aria-label]="'View details: ' + activity.title">View details</a>
                     </article>
                 </li>
             }

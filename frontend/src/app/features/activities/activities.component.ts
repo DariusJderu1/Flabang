@@ -1,5 +1,6 @@
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { ActivitiesService, Activity, ActivityFilters } from '../../shared/services/activities.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
@@ -8,7 +9,7 @@ import { Category, CategoryService } from '../../shared/services/category.servic
 
 @Component({
     selector: 'app-activities',
-    imports: [ReactiveFormsModule, DatePipe],
+    imports: [ReactiveFormsModule, DatePipe, RouterLink],
     templateUrl: './activities.component.html',
     styleUrl: './activities.component.css',
 })
