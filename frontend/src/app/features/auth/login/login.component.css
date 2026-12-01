@@ -102,6 +102,11 @@ input:focus {
     text-underline-offset: 4px;
 }
 
+.login-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
 .register-prompt {
     font-size: clamp(1.125rem, calc(var(--fs-md) + 0.125rem), 1.25rem);
     text-align: center;

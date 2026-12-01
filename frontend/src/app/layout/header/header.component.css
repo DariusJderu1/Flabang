@@ -28,7 +28,8 @@
     gap: 0.5rem clamp(1.25rem, 3vw, 2rem);
 }
 
-.header-links a {
+.header-links a,
+.header-links button {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -38,18 +39,28 @@
     padding-block: 0.5rem;
 }
 
+.header-links button {
+    background: none;
+    border: 0;
+    padding-inline: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
 .header-links a.is-active {
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 4px;
 }
 
-.header-links a:hover {
+.header-links a:hover,
+.header-links button:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
 }
 
-.header a:focus-visible {
+.header a:focus-visible,
+.header button:focus-visible {
     outline: 2px solid var(--color-input-focus);
     outline-offset: 4px;
     border-radius: 2px;

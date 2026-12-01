@@ -4,12 +4,12 @@
         <p class="login-description">Welcome back to VolunteerHub.</p>
 
         <form class="login-form" 
-              [formGroup]="form" (ngSubmit)="submit()" (input)="clearLoginError()" novalidate
+              [formGroup]="form" (ngSubmit)="submit()" (input)="clearLoginError()" [attr.aria-busy]="loading()" novalidate
         >
-            @if (loginFailed()) {
+            @if (errorMessage()) {
                 <div class="login-alert" role="alert">
                     <strong>We couldn't log you in.</strong>
-                    <p>Check your email and password, then try again.</p>
+                    <p>{{ errorMessage() }}</p>
                 </div>
             }
 
@@ -45,18 +45,17 @@
                     formControlName="password"
                     required
                     [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
-                    [attr.aria-describedby]="form.controls.password.touched && form.controls.password.invalid ? 'password-error' : loginFailed() ? 'login-error' : null"
+                    [attr.aria-describedby]="form.controls.password.touched && form.controls.password.invalid ? 'password-error' : null"
                 >
                 
                 @if (form.controls.password.touched && form.controls.password.invalid) {
                     <p id="password-error" class="field-error" role="alert">Enter your password.</p>
                 }
-                @if (loginFailed()) {
-                    <p id="login-error" class="field-error">Error: Email or password is incorrect.</p>
-                }
             </div>
 
-            <button class="login-button" type="submit">Log in</button>
+            <button class="login-button" type="submit" [disabled]="loading()">
+                {{ loading() ? 'Logging in…' : 'Log in' }}
+            </button>
 
             <p class="register-prompt">
                 New here? <a routerLink="/register">Create account</a>
