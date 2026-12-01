@@ -77,12 +77,12 @@ export class Activities {
         this.citiesFailed.set(false);
         this.form.controls.city.disable();
 
-        this.cityService.getDemoCities()
+        this.cityService.getCities()
             .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe({
                 next: (cities) => {
                     this.cities.set(cities);
-                    const defaultCity = cities.find((city) => city.name === 'Timișoara');
+                    const defaultCity = cities.find((city) => city.name === 'Timisoara' || city.name === 'Timișoara');
                     if (!this.restoreCity) {
                         this.form.controls.city.setValue(defaultCity?.name ?? '');
                     }
@@ -160,7 +160,7 @@ export class Activities {
             return;
 
         this.form.reset({
-            city: this.cities().find((city) => city.name === 'Timișoara')?.name ?? '',
+            city: this.cities().find((city) => city.name === 'Timisoara' || city.name === 'Timișoara')?.name ?? '',
             categoryId: null,
             date: this.today(),
         });
