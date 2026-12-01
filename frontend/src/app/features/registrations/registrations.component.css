@@ -1,0 +1,130 @@
+:host {
+    display: block;
+}
+
+.registrations-page {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+    font-size: var(--fs-md);
+    line-height: 1.5;
+}
+
+h1 {
+    font-size: var(--fs-2xl);
+    line-height: 1.2;
+}
+
+.page-description {
+    margin: 0.75rem 0 1.75rem;
+    color: var(--color-text-secondary);
+}
+
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    background: var(--color-subtle-background);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.table-container {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-surface);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 1.1rem;
+    vertical-align: middle;
+}
+
+thead {
+    background: var(--color-subtle-background);
+    color: var(--color-text-secondary);
+    font-size: var(--fs-sm);
+}
+
+tbody tr {
+    border-top: 1px solid var(--color-border);
+}
+
+tbody th {
+    width: 40%;
+    min-width: 220px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.organization, .event-note {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--color-text-secondary);
+    font-size: var(--fs-sm);
+    font-weight: 400;
+}
+
+.dates {
+    min-width: 190px;
+}
+
+.dates > span {
+    display: block;
+}
+
+.empty-state {
+    padding: 1.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+}
+
+a {
+    display: inline-block;
+    padding-block: 0.75rem;
+    color: var(--color-text-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.retry-button {
+    margin-top: 0.75rem;
+    padding: 0.625rem 1rem;
+    min-height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font: inherit;
+}
+
+button:focus-visible, a:focus-visible, .table-container:focus-visible {
+    outline: 2px solid var(--color-input-focus);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    th, td {
+        padding: 0.75rem;
+    }
+
+    table {
+        font-size: var(--fs-sm);
+    }
+}

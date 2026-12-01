@@ -1,5 +1,7 @@
-import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { API_BASE_URL } from './api.config';
+import { Observable } from 'rxjs';
 
 export interface Category {
     id: number;
@@ -8,13 +10,9 @@ export interface Category {
 
 @Injectable({ providedIn: 'root' })
 export class CategoryService {
+    private readonly http = inject(HttpClient);
+
     getCategories(): Observable<Category[]> {
-        // Will be replaced with HttpClient when the API is available
-        return of([
-            { id: 1, name: 'Environment' },
-            { id: 2, name: 'Community' },
-            { id: 3, name: 'Education' },
-            { id: 4, name: 'Animal welfare' },
-        ]);
+        return this.http.get<Category[]>(`${API_BASE_URL}/categories`);
     }
 }

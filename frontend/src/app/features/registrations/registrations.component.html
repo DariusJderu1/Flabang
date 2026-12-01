@@ -1,0 +1,70 @@
+<section class="registrations-page" aria-labelledby="registrations-title">
+    <h1 id="registrations-title">My registrations</h1>
+    <p class="page-description">Review your upcoming activities and registration history.</p>
+
+    @if (auth.user()) {
+        @if (loading()) {
+            <p role="status">Loading your registrations…</p>
+        } @else if (failed()) {
+            <div role="alert">
+                <p>Your registrations could not be loaded. Please try again.</p>
+                <button class="retry-button" type="button" (click)="load()">Retry</button>
+            </div>
+        } @else {
+            <ul class="summary" aria-label="Registration counts">
+                <li class="badge">{{ counts().Registered }} Registered</li>
+                <li class="badge">{{ counts().Cancelled }} Cancelled</li>
+                <li class="badge">{{ counts().Attended }} Attended</li>
+                @if (counts().Absent > 0) {
+                    <li class="badge">{{ counts().Absent }} Absent</li>
+                }
+            </ul>
+
+            @if (registrations().length === 0) {
+                <div class="empty-state" role="status">
+                    <p>You have no registrations yet.</p>
+                    <a routerLink="/activities">Browse activities</a>
+                </div>
+            } @else {
+                <div class="table-container" tabindex="0" role="region" aria-label="Your registrations table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Activity</th>
+                                <th scope="col">Date &amp; time</th>
+                                <th scope="col">City</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (registration of registrations(); track registration.id) {
+                                <tr>
+                                    <th scope="row">
+                                        {{ registration.title }}
+                                        <span class="organization">{{ registration.organizationName }}</span>
+                                        @if (registration.eventStatus === 'CANCELLED') {
+                                            <span class="event-note">Activity cancelled</span>
+                                        } @else if (registration.eventStatus === 'REMOVED') {
+                                            <span class="event-note">Activity removed</span>
+                                        }
+                                    </th>
+                                    <td class="dates">
+                                        @if ((registration.startAt | date:'yyyy-MM-dd') === (registration.endAt | date:'yyyy-MM-dd')) {
+                                            <span>{{ registration.startAt | date:'d MMM y' }}</span>
+                                            <time [attr.datetime]="registration.startAt">{{ registration.startAt | date:'HH:mm' }}</time>–<time [attr.datetime]="registration.endAt">{{ registration.endAt | date:'HH:mm' }}</time>
+                                        } @else {
+                                            <time [attr.datetime]="registration.startAt">{{ registration.startAt | date:'d MMM y · HH:mm' }}</time>
+                                            <span>– <time [attr.datetime]="registration.endAt">{{ registration.endAt | date:'d MMM y · HH:mm' }}</time></span>
+                                        }
+                                    </td>
+                                    <td>{{ registration.city }}</td>
+                                    <td><span class="badge">{{ registration.status }}</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        }
+    }
+</section>

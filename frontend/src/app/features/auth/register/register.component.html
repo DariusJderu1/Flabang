@@ -6,39 +6,40 @@
         <form 
             [formGroup]="form" 
             (ngSubmit)="submit()" 
-            (input)="clearConfirmation()" 
-            (change)="clearConfirmation()" 
+            (input)="clearError()"
+            (change)="clearError()"
+            [attr.aria-busy]="loading()"
             novalidate
         >
-            @if (registrationSimulated()) {
-                <div class="confirmation" role="status">
-                    <strong>Demo registration complete.</strong>
-                    <p>Your form passed validation. No real account has been created yet.</p>
+            @if (errorMessage()) {
+                <div class="registration-alert" role="alert">
+                    <strong>We couldn't create your account.</strong>
+                    <p>{{ errorMessage() }}</p>
                 </div>
             }
 
             <div class="form-field">
                 <label for="full-name">Full name</label>
 
-                <input id="full-name" type="text" autocomplete="name" formControlName="fullName" required
+                <input id="full-name" type="text" autocomplete="name" formControlName="fullName" required maxlength="100"
                     [attr.aria-invalid]="form.controls.fullName.touched && form.controls.fullName.invalid"
                     [attr.aria-describedby]="form.controls.fullName.touched && form.controls.fullName.invalid ? 'name-error' : null">
 
                 @if (form.controls.fullName.touched && form.controls.fullName.invalid) {
-                    <p id="name-error" class="field-error" role="alert">Enter your full name.</p>
+                    <p id="name-error" class="field-error" role="alert">{{ form.controls.fullName.hasError('maxlength') ? 'Use no more than 100 characters.' : 'Enter your full name.' }}</p>
                 }
             </div>
 
             <div class="form-field">
                 <label for="register-email">Email</label>
 
-                <input id="register-email" type="email" autocomplete="email" formControlName="email" required
+                <input id="register-email" type="email" autocomplete="email" formControlName="email" required maxlength="255"
                     [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
                     [attr.aria-describedby]="form.controls.email.touched && form.controls.email.invalid ? 'email-error' : null">
 
                 @if (form.controls.email.touched && form.controls.email.invalid) {
                     <p id="email-error" class="field-error" role="alert">
-                        {{ form.controls.email.hasError('required') ? 'Enter your email.' : 'Enter a valid email address.' }}
+                        {{ form.controls.email.hasError('required') ? 'Enter your email.' : form.controls.email.hasError('maxlength') ? 'Use no more than 255 characters.' : 'Enter a valid email address.' }}
                     </p>
                 }
             </div>
@@ -46,15 +47,15 @@
             <div class="form-field">
                 <label for="register-password">Password</label>
 
-                <input id="register-password" type="password" autocomplete="new-password" formControlName="password" required minlength="8"
+                <input id="register-password" type="password" autocomplete="new-password" formControlName="password" required minlength="6"
                     [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
                     [attr.aria-describedby]="form.controls.password.touched && form.controls.password.invalid ? 'password-hint password-error' : 'password-hint'">
 
-                <p id="password-hint" class="field-hint">Use at least 8 characters.</p>
+                <p id="password-hint" class="field-hint">Use at least 6 characters.</p>
 
                 @if (form.controls.password.touched && form.controls.password.invalid) {
                     <p id="password-error" class="field-error" role="alert">
-                        {{ form.controls.password.hasError('required') ? 'Enter a password.' : 'Your password must have at least 8 characters.' }}
+                        {{ form.controls.password.hasError('required') ? 'Enter a password.' : 'Your password must have at least 6 characters.' }}
                     </p>
                 }
             </div>
@@ -106,7 +107,7 @@
                 <p id="role-hint" class="field-hint">Volunteers sign up. Organizers publish activities for their NGO.</p>
             </fieldset>
 
-            <button type="submit">Create account</button>
+            <button type="submit" [disabled]="loading()">{{ loading() ? 'Creating account…' : 'Create account' }}</button>
             <p class="login-prompt">Already have an account? <a routerLink="/login">Log in</a></p>
         </form>
     </div>

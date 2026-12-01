@@ -7,12 +7,17 @@
                 <li>
                     <a routerLink="/activities" routerLinkActive="is-active" ariaCurrentWhenActive="page">Activities</a>
                 </li>
+                @if (auth.user()) {
+                    <li><a routerLink="/my-registrations" routerLinkActive="is-active" ariaCurrentWhenActive="page">My registrations</a></li>
+                    <li><button type="button" (click)="auth.logout()">Log out</button></li>
+                } @else {
                 <li>
                     <a routerLink="/login" routerLinkActive="is-active" ariaCurrentWhenActive="page">Log in</a>
                 </li>
                 <li>
                     <a routerLink="/register" routerLinkActive="is-active" ariaCurrentWhenActive="page">Create account</a>
                 </li>
+                }
             </ul>
         </nav>
     </div>
