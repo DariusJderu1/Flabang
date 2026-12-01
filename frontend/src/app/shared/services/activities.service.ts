@@ -26,6 +26,14 @@ export interface ActivityDetails extends Activity {
     address: string | null;
 }
 
+export interface ActivitiesPageState {
+    form: { city: string; categoryId: number | null; date: string };
+    appliedFilters: ActivityFilters | null;
+    activities: Activity[];
+    hasSearched: boolean;
+    failed: boolean;
+}
+
 // Keep two demonstration activities on today's local date for the default search.
 function todayAt(time: string): string {
     const now = new Date();
@@ -119,6 +127,21 @@ const MOCK_ACTIVITIES: ActivityDetails[] = [
 
 @Injectable({ providedIn: 'root' })
 export class ActivitiesService {
+    // Kept only in memory: navigating away preserves it, a browser refresh clears it.
+    private pageState: ActivitiesPageState | null = null;
+
+    getPageState(): ActivitiesPageState | null {
+        return this.pageState;
+    }
+
+    savePageState(state: ActivitiesPageState): void {
+        this.pageState = state;
+    }
+
+    clearPageState(): void {
+        this.pageState = null;
+    }
+
     getActivityById(id: number): Observable<ActivityDetails | null> {
         // Replace with GET /api/events/{id} when the API is available.
         return of(MOCK_ACTIVITIES.find((activity) => activity.id === id) ?? null);

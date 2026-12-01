@@ -18,6 +18,8 @@ export class Activities {
     private readonly cityService = inject(CityService);
     private readonly categoryService = inject(CategoryService);
     private readonly destroyRef = inject(DestroyRef);
+    private appliedFilters: ActivityFilters | null = null;
+    private restoreCity = false;
 
     protected readonly cities = signal<City[]>([]);
     protected readonly categories = signal<Category[]>([]);
@@ -41,8 +43,30 @@ export class Activities {
     });
 
     constructor() {
+        const saved = this.activitiesService.getPageState();
+
+        if(saved) {
+            this.form.setValue(saved.form);
+            this.appliedFilters = saved.appliedFilters;
+            this.activities.set(saved.activities);
+            this.hasSearched.set(saved.hasSearched);
+            this.activitiesFailed.set(saved.failed);
+            this.restoreCity = true;
+        }
+
         this.loadCities();
         this.loadCategories();
+
+        this.destroyRef.onDestroy(() => {
+            this.activitiesService.savePageState({
+                form: this.form.getRawValue(),
+                appliedFilters: this.appliedFilters,
+                activities: this.activities(),
+                // An interrupted search must not be restored as an empty result.
+                hasSearched: this.hasSearched() && !this.activitiesLoading(),
+                failed: this.activitiesFailed(),
+            });
+        });
     }
 
     protected loadCities(): void {
@@ -59,7 +83,10 @@ export class Activities {
                 next: (cities) => {
                     this.cities.set(cities);
                     const defaultCity = cities.find((city) => city.name === 'Timișoara');
-                    this.form.controls.city.setValue(defaultCity?.name ?? '');
+                    if (!this.restoreCity) {
+                        this.form.controls.city.setValue(defaultCity?.name ?? '');
+                    }
+                    this.restoreCity = true;
                     this.form.controls.city.enable();
                     this.citiesLoading.set(false);
                 },
@@ -111,6 +138,7 @@ export class Activities {
         this.activitiesLoading.set(true);
         this.activitiesFailed.set(false);
         this.activities.set([]);
+        this.appliedFilters = { ...filters };
 
         this.activitiesService.getActivities(filters)
             .pipe(takeUntilDestroyed(this.destroyRef))
@@ -139,6 +167,8 @@ export class Activities {
         this.activities.set([]);
         this.activitiesFailed.set(false);
         this.hasSearched.set(false);
+        this.appliedFilters = null;
+        this.activitiesService.clearPageState();
     }
 
     private today(): string {
