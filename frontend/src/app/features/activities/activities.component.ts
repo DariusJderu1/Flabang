@@ -19,7 +19,6 @@ export class Activities {
     private readonly categoryService = inject(CategoryService);
     private readonly destroyRef = inject(DestroyRef);
     private appliedFilters: ActivityFilters | null = null;
-    private restoreCity = false;
 
     protected readonly cities = signal<City[]>([]);
     protected readonly categories = signal<Category[]>([]);
@@ -51,7 +50,6 @@ export class Activities {
             this.activities.set(saved.activities);
             this.hasSearched.set(saved.hasSearched);
             this.activitiesFailed.set(saved.failed);
-            this.restoreCity = true;
         }
 
         this.loadCities();
@@ -82,11 +80,6 @@ export class Activities {
             .subscribe({
                 next: (cities) => {
                     this.cities.set(cities);
-                    const defaultCity = cities.find((city) => city.name === 'Timisoara' || city.name === 'Timișoara');
-                    if (!this.restoreCity) {
-                        this.form.controls.city.setValue(defaultCity?.name ?? '');
-                    }
-                    this.restoreCity = true;
                     this.form.controls.city.enable();
                     this.citiesLoading.set(false);
                 },
@@ -160,7 +153,7 @@ export class Activities {
             return;
 
         this.form.reset({
-            city: this.cities().find((city) => city.name === 'Timisoara' || city.name === 'Timișoara')?.name ?? '',
+            city: '',
             categoryId: null,
             date: this.today(),
         });

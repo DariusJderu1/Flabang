@@ -1,7 +1,13 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './shared/services/auth.guard';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'activities', pathMatch: 'full' },
+    {
+        path: 'my-registrations',
+        canActivate: [authGuard],
+        loadComponent: () => import('./features/registrations/registrations.component').then((module) => module.Registrations),
+    },
     {
         path: 'login',
         loadComponent: () => import('./features/auth/login/login.component').then((module) => module.Login),
