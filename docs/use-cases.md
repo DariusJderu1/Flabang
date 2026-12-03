@@ -1,5 +1,7 @@
 # Scenarii de utilizare
 
+Scenariile 1-3 sunt planificate. Fluxurile implementate sunt descrise in [testing.md](testing.md).
+
 ## 1. Crearea unei activitati
 
 **Actor:** Organizer. 

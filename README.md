@@ -30,22 +30,73 @@ Anunturile, inscrierile si listele de participanti sunt adesea gestionate separa
 
 Persoana de contact: Darius Jderu (darius.jderu05@e-uvt.ro)
 
-## Functionalitati propuse
+## Functionalitati implementate
 
-Autentificare cu roluri, creare de activitati, consultare si filtrare, inscriere si retragere, marcarea prezentei, exportul participantilor si importul prezentei in CSV, moderarea activitatilor. Modelul preliminar include si feedback, cu prioritate mai mica.
+- Creare cont (Volunteer sau Organizer), autentificare si delogare.
+- Consultarea activitatilor publicate, filtrate dupa oras, categorie si data.
+- Detaliile unei activitati si locurile disponibile.
+- Consultarea inscrierilor proprii, cu statusul fiecareia.
+
+## Functionalitati planificate
+
+Inscrierea si retragerea, crearea activitatilor, marcarea prezentei,
+import/export CSV, moderarea si feedback-ul.
 
 Domeniul proiectului este gestionarea activitatilor si a participarii. Procesarea platilor si donatiilor nu este inclusa.
 
-## Tehnologii alese
+## Tehnologii utilizate
 
 | Componenta | Tehnologie |
 |---|---|
-| Frontend | Angular si TypeScript |
-| Backend | Python si FastAPI |
-| Persistenta | Baza de date relationala; PostgreSQL |
-| Versionare si colaborare | Git si GitHub |
+| Frontend | Angular 22, TypeScript, RxJS |
+| Backend | Python, FastAPI, Pydantic, psycopg 3, PyJWT |
+| Persistenta | PostgreSQL 18, in Docker Compose |
+| Versionare | Git si GitHub |
 
 Justificarile sunt prezentate in [planul de implementare](docs/implementation-plan.md).
+
+## Instalare si rulare
+
+Cerinte: Docker cu Docker Compose, Python 3, Node.js si npm.
+
+```bash
+git clone https://github.com/DariusJderu1/Flabang.git
+cd Flabang
+docker compose up -d
+```
+
+Backend, in alt terminal, din radacina proiectului:
+
+```bash
+cd backend
+python3 -m venv venv
+source venv/bin/activate      # fish: source venv/bin/activate.fish
+                              # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+Frontend, in alt terminal, din radacina proiectului:
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+- Aplicatia: http://localhost:4200
+- Documentatia API: http://localhost:8000/docs
+
+Resetarea bazei de date **sterge datele locale**: `docker compose down -v`, apoi `docker compose up -d`.
+
+## Conturi demonstrative
+
+Date fictive, doar pentru rulare locala. Parola: `parola123`.
+
+| Email | Rol |
+|---|---|
+| ioana@flabang.ro | Volunteer |
+| ana@flabang.ro | Organizer |
 
 ## Documentatia proiectului
 
@@ -55,3 +106,4 @@ Justificarile sunt prezentate in [planul de implementare](docs/implementation-pl
 - [Arhitectura aplicatiei](docs/architecture.md)
 - [Modelul de date si endpoint-urile principale](docs/data-model.md)
 - [Tehnologii, versionare si plan de implementare](docs/implementation-plan.md)
+- [Testare, rezultate si limitari](docs/testing.md)

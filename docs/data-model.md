@@ -1,23 +1,40 @@
 # Modelul de date si contractele API
 
-## Model preliminar
+## Model relational
 
 ![Modelul relational](assets/data-model.png)
 
 [Diagrama DB + enumerari](assets/Diagrama_DB.pdf)
 
-## Endpoint-uri principale
+Diagrama prezinta modelul proiectat. Fata de ea, baza actuala contine si tabelul `cities(id, name)`. Cheile straine, restrictiile NOT NULL si unicitatea emailului din diagrama nu sunt inca definite in SQL.
 
-Tabelul de mai jos pastreaza rutele din documentul initial. Campurile detaliate si raspunsurile de succes sunt propuneri de contract pentru implementare, nu endpoint-uri deja functionale.
+## Persistenta
 
-| Metoda si ruta | Acces | Intrare | Iesire si reguli |
-|---|---|---|---|
-| POST /api/auth/login | Public | JSON: email, password | Token si rol; 401 pentru credentiale gresite. |
-| GET /api/events | Public | Query optional: city, categoryId, date | Lista activitatilor PUBLISHED cu datele principale si locurile disponibile. |
-| POST /api/events | Organizer | JSON: organization_id, category_id, title, description, city, address, start_at, end_at, capacity; status propus DRAFT/PUBLISHED | Activitatea creata si id; created_by derivat din token. 400 pentru interval invalid/capacitate nepozitiva. |
-| POST /api/events/{id}/registrations | Volunteer | id in ruta; utilizatorul derivat din token | Inscrierea creata; 409 pentru duplicat activ sau lipsa locurilor. |
-| DELETE /api/registrations/{id} | Volunteer, propria inscriere | id in ruta | Confirmare cu status CANCELLED; 403 daca nu ii apartine. |
-| PUT /api/events/{id}/attendance | Organizer, propria activitate | Lista JSON cu registrationId si attendance | Confirmare/numar actualizat; fiecare inscriere trebuie sa apartina activitatii. |
-| GET /api/events/{id}/participants/export | Organizer, propria activitate | id in ruta | Fisier CSV cu participantii. |
-| POST /api/events/{id}/attendance/import | Organizer, propria activitate | Fisier CSV: email, attendance | Obiect cu imported si errors, fiecare eroare avand row si message. |
-| DELETE /api/admin/events/{id} | Admin | id in ruta | Confirmare; statusul activitatii devine REMOVED. |
+Datele sunt pastrate in volumul Docker `pgdata`. La prima pornire se executa scripturile din `db/`. Backend-ul foloseste psycopg, cu interogari parametrizate.
+
+View-ul `event_cards` calculeaza locurile disponibile: capacitatea minus inscrierile REGISTERED. Functia `filter_events` returneaza activitatile PUBLISHED care corespund filtrelor.
+
+## Endpoint-uri implementate
+
+| Metoda si ruta | Acces | Rezultat |
+|---|---|---|
+| POST /api/auth/register | Public | 201 token si rol; 409; 422 |
+| POST /api/auth/login | Public | 200 token si rol; 401; 422 |
+| GET /api/cities | Public | Lista oraselor |
+| GET /api/categories | Public | Lista categoriilor |
+| GET /api/events | Public | Filtre: city, category_id, date; 422 |
+| GET /api/events/{id} | Public | Detalii; 404; 422 |
+| GET /api/events/{id}/my-registration | Autentificat | Starea inscrierii; 401 |
+| GET /api/registrations/me | Autentificat | Inscrierile proprii; 401 |
+
+## Endpoint-uri planificate
+
+| Metoda si ruta | Acces |
+|---|---|
+| POST /api/events | Organizer |
+| POST /api/events/{id}/registrations | Volunteer |
+| DELETE /api/registrations/{id} | Volunteer |
+| PUT /api/events/{id}/attendance | Organizer |
+| GET /api/events/{id}/participants/export | Organizer |
+| POST /api/events/{id}/attendance/import | Organizer |
+| DELETE /api/admin/events/{id} | Admin |

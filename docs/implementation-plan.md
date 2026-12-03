@@ -30,6 +30,8 @@
 | Saptamana 10 | Integrare, verificari si corectii | Fluxul principal | Un flux complet functioneaza din interfata pana la baza de date. |
 | Saptamana 10 | README de rulare, date de demonstratie si pregatirea prezentarii | Prototip integrat | Aplicatia poate fi pornita si demonstrata reproductibil. |
 
+Stare: crearea activitatilor, inscrierea si retragerea au fost amanate pentru etapa urmatoare.
+
 ## Prioritizarea activitatilor
 
 Prioritate au configurarea bazei de date, autentificarea si functionalitatile necesare fluxului principal: crearea si afisarea activitatilor, inscrierea voluntarilor si retragerea inscrierilor. Frontend-ul si backend-ul vor fi dezvoltate in paralel si integrate treptat. Dupa stabilizarea acestui flux, vor fi implementate evidenta prezentei, importul/exportul CSV si moderarea. Testarea si corectarea erorilor vor avea loc pe tot parcursul dezvoltarii.

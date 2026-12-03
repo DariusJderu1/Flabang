@@ -1,5 +1,7 @@
 # Cerinte si prioritizare
 
+Stare: autentificarea, lista cu filtre si consultarea inscrierilor proprii sunt implementate. Celelalte cerinte functionale sunt planificate.
+
 ## Niveluri de prioritate
 
 - **P1 - prototip:** necesar pentru fluxul complet demonstrat la etapa 3.
